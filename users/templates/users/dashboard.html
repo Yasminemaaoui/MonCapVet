@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tableau de bord - Mon CabVet</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'users/css/dashboard.css' %}" />
+</head>
+<body>
+
+  <!-- 🌿 NAVBAR -->
+  <nav class="navbar">
+    <div class="logo-section">
+      <img src="{% static 'users/images/logo.PNG' %}" alt="Logo Cabinet" class="logo" />
+      <span class="title">Mon CabVet - Bienvenue, {{ user.username }}</span>
+    </div>
+    <div class="profile-section">
+      <a href="{% url 'logout' %}" class="btn_logout">Déconnexion</a>
+    </div>
+  </nav>
+
+  <!-- 🌿 CONTENU GLOBAL -->
+  <div class="container">
+    
+    <!-- 🌿 SIDEBAR -->
+    <aside class="sidebar">
+      <ul>
+        <li><a href="#">Gestion Animale</a></li>
+        <li><a href="#">Dossier Médical</a></li>
+        <li><a href="#">Gestion des Rendez-vous</a></li>
+      </ul>
+    </aside>
+
+    <!-- 🌿 CONTENU PRINCIPAL -->
+    <main class="main-content">
+      <div class="actions">
+         <input type="text" placeholder="Rechercher un animal..." class="search-bar" />
+        <a href="{% url 'ajouter_animal' %}"><button class="btn-add" >+ Ajouter</button></a>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Nom de l'animal</th>
+            <th>Propriétaire</th>
+            <th>Race</th>
+            <th>Âge</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Rex</td>
+            <td>Ali Ben Salem</td>
+            <td>Berger Allemand</td>
+            <td>3 ans</td>
+            <td>
+              <a href="{% url 'modifier_animal' %}"><button class="btn-edit">Modifier</button></a>
+              <button class="btn-delete">Supprimer</button>
+            </td>
+          </tr>
+          <tr>
+            <td>Mina</td>
+            <td>Sarah Trabelsi</td>
+            <td>Persan</td>
+            <td>2 ans</td>
+            <td>
+              <a href="{% url 'modifier_animal' %}"><button class="btn-edit">Modifier</button></a>
+              <button class="btn-delete">Supprimer</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+  </div>
+
+</body>
+</html>

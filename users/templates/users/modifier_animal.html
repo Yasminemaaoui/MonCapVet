@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tableau de bord - Mon CabVet</title>
+   {% load static %}
+  <link rel="stylesheet" href="{% static 'users/css/ajmod.css' %}" />
+</head>
+<body>
+
+  <!-- 🌿 NAVBAR -->
+  <nav class="navbar">
+    <div class="logo-section">
+      <img src="{% static 'users/images/logo.PNG' %}" alt="Logo Cabinet" class="logo" />
+        <span class="title">Mon CabVet</span>
+    </div>
+    <div class="profile-section">
+      <a href="#" class="profile-link">Mon profil</a>
+    </div>
+  </nav>
+
+  <!-- 🌿 CONTENU GLOBAL -->
+  <div class="container">
+    
+    <!-- 🌿 SIDEBAR -->
+    <aside class="sidebar">
+      <ul>
+        <li><a href="#">Gestion Animale</a></li>
+        <li><a href="#">Dossier Médical</a></li>
+        <li><a href="#">Gestion des Rendez-vous</a></li>
+      </ul>
+    </aside>
+    <main class="content">
+      <h2>Modifier un Animal</h2>
+
+      <form class="form-animal">
+        <label>Nom de l’animal :</label>
+        <input type="text" required>
+
+        <label>Propriétaire :</label>
+        <input type="text" required>
+
+        <label>Race :</label>
+        <input type="text" required>
+
+        <label>Âge :</label>
+        <input type="number" required>
+
+        
+
+        
+
+        <button type="submit" class="btn-submit">Modifier</button>
+      </form>
+    </main>
+  </div>
+
+    
+</body>
+</html>

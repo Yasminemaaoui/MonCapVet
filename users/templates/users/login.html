@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connexion - Cabinet Vétérinaire</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'users/css/style.css' %}" />
+  <style>
+    /* Styles pour les messages d'alerte */
+    .alert {
+      padding: 12px 15px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      font-weight: 500;
+      text-align: center;
+    }
+    
+    .alert-success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .alert-error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    
+    .alert-info {
+      background-color: #d1ecf1;
+      color: #0c5460;
+      border: 1px solid #bee5eb;
+    }
+    
+    .alert-warning {
+      background-color: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeaa7;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-content">
+        <div class="login-form">
+          <h2>Mon CabVet</h2>
+          <p class="subtitle">Connectez-vous à votre compte</p>
+          
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+          
+          <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn-login">Authentifier</button>
+
+            <div class="links">
+              <a href="{% url 'inscription' %}">Créer un compte</a>
+              <a href="{% url 'forgot_password' %}">Mot de passe oublié?</a>
+            </div>
+          </form>
+        </div>
+
+        <div class="login-image">
+          <img src="{% static 'users/images/veterinaire.PNG' %}" alt="Vétérinaire avec chat" />
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

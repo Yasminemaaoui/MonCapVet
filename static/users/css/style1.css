@@ -1,0 +1,116 @@
+/* 🎨 Palette des couleurs principales */
+:root {
+  --vert-pastel: #C8E6C9;
+  --vert-olive: #A4B494;
+  --jaune-pastel: #FFF9C4;
+  --gris-fond: #F9F9F9;
+  --texte: #333;
+}
+
+/* 🌿 Style général */
+body.inscription-body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background-color: var(--gris-fond);
+  background-image:
+    url("../images/empreinte-animaux.png"),
+    linear-gradient(160deg, var(--vert-pastel), var(--jaune-pastel));
+  background-repeat: repeat, no-repeat;
+  background-size: 120px, cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: var(--texte);
+}
+
+/* 🐾 Conteneur principal */
+.inscription-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 25px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  width: 900px;
+  max-width: 95%;
+}
+
+/* 🧩 Formulaire */
+.form-container {
+  flex: 1;
+  padding: 40px;
+  text-align: center;
+}
+
+.form-container h2 {
+  color: var(--vert-olive);
+  margin-bottom: 20px;
+  font-size: 1.8em;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid var(--vert-olive);
+  border-radius: 10px;
+  outline: none;
+  background-color: var(--gris-fond);
+  transition: 0.3s;
+}
+
+input:focus {
+  border-color: var(--vert-olive);
+  box-shadow: 0 0 5px var(--jaune-pastel);
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--vert-olive);
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #8fa382;
+}
+
+p {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+a {
+  color: var(--vert-olive);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* 🐶 Image à droite */
+.image-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: none; /* ❌ plus de fond vert */
+}
+
+.image-container img {
+  width: 100%;
+  max-width: 450px;
+  height: auto;
+  border-radius: 0 25px 25px 0; /* arrondi doux à droite */
+  object-fit: cover; /* garde une belle proportion */
+}

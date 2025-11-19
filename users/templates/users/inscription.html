@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Créer un compte</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'users/css/style1.css' %}">
+</head>
+<body class="inscription-body">
+  <div class="inscription-container">
+    
+    <div class="form-container">
+      <h2>Créer un compte</h2>
+      
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+      
+      <form method="post" onsubmit="return verifierMotPasse()">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">S'inscrire</button>
+      </form>
+      <p>Déjà un compte ? <a href="{% url 'login' %}">Se connecter</a></p>
+    </div>
+
+    <div class="image-container">
+      <img src="{% static 'users/images/veterinaire.PNG' %}" alt="Vétérinaire avec chat mignon">
+    </div>
+
+  </div>
+
+  <script>
+    function verifierMotPasse() {
+      const mdp = document.getElementById("id_password1").value;
+      const conf = document.getElementById("id_password2").value;
+      if (mdp !== conf) {
+        alert("Les mots de passe ne correspondent pas !");
+        return false;
+      }
+      return true;
+    }
+  </script>
+</body>
+</html>

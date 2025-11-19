@@ -1,0 +1,155 @@
+/* 🌿 Couleurs principales */
+:root {
+  --vert-pastel: #C8E6C9;
+  --vert-olive: #A4B494;
+  --jaune-pastel: #FFF9C4;
+  --gris-fond: #F9F9F9;
+  --batteriello: #F5F0E6;
+  --texte: #333;
+}
+
+/* 🌿 Style global */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background-color: var(--batteriello);
+}
+
+/* 🌿 NAVBAR */
+.navbar {
+  background-color: var(--vert-olive);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.title {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.profile-section .profile-link {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.profile-section .profile-link:hover {
+  text-decoration: underline;
+}
+
+/* 🌿 LAYOUT PRINCIPAL */
+.container {
+  display: flex;
+  height: calc(100vh - 70px);
+}
+
+/* 🌿 SIDEBAR */
+.sidebar {
+  background-color: var(--vert-pastel);
+  width: 220px;
+  padding: 20px;
+  border-right: 2px solid var(--vert-olive);
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  margin: 20px 0;
+}
+
+.sidebar a {
+  text-decoration: none;
+  color: var(--texte);
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.sidebar a:hover {
+  color: var(--vert-olive);
+}
+
+/* 🌿 CONTENU PRINCIPAL CENTRÉ */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centre horizontalement */
+  justify-content: flex-start; /* en haut */
+  padding-top: 0.10rem;
+}
+
+/* === FORMULAIRE ANIMAL === */
+.form-animal {
+  background-color: white;
+  padding: 3rem;
+  border-radius: 25px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  width: 60%; /* prend plus de largeur */
+  max-width: 500px; /* un peu plus grand */
+  display: flex;
+  flex-direction: column;
+}
+
+h2 {
+  color: var(--vert-olive);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.form-animal label {
+  font-weight: 500;
+  color: var(--texte);
+  margin-bottom: 6px;
+}
+
+.form-animal input,
+.form-animal textarea {
+  padding: 12px;
+  border: 2px solid var(--vert-pastel);
+  border-radius: 10px;
+  margin-bottom: 1.2rem;
+  outline: none;
+  transition: 0.2s;
+  font-size: 1rem;
+}
+
+.form-animal input:focus,
+.form-animal textarea:focus {
+  border-color: var(--vert-olive);
+}
+
+.btn-submit {
+  background-color: var(--vert-olive);
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: 0.2s;
+}
+
+.btn-submit:hover {
+  background-color: var(--vert-pastel);
+  color: var(--texte);
+}
+
